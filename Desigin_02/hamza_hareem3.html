@@ -69,6 +69,21 @@ section{padding:3.5rem 1.2rem;max-width:1000px;margin:auto}
     <circle cx="50" cy="50" r="38" fill="none" stroke="#F2F3AE" stroke-dasharray="2 4"/>
     <text x="50" y="62" text-anchor="middle" font-size="34" font-family="Great Vibes,cursive" fill="#F2F3AE">H&amp;H</text>
   </svg>
+  <audio id="music" src="music.mp3" loop preload="auto"></audio>
+<button id="musicBtn" style="position:fixed;right:16px;bottom:16px;z-index:10">♫ Play</button>
+
+<script>
+(() => {
+  const music = document.getElementById("music");
+  const btn = document.getElementById("musicBtn");
+  music.volume = 0.5;
+  music.onplay = () => btn.textContent = "❚❚ Pause";
+  music.onpause = () => btn.textContent = "♫ Play";
+  btn.onclick = () => music.paused ? music.play() : music.pause();
+  document.getElementById("openBtn")
+    .addEventListener("click", () => music.play().catch(() => {}));
+})();
+</script>
   <h1>Hamza &amp; Hareem</h1>
   <p>You are invited to our wedding</p>
   <button id="openBtn">Open invitation</button>
